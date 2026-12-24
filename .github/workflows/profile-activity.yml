@@ -1,0 +1,97 @@
+name: Profile activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 3 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-activity.yml']
+permissions:
+  contents: write
+concurrency: profile-activity
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Generate public activity dashboard
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, re, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'claupeakai-profile'})
+              with urllib.request.urlopen(req,timeout=30) as r: return r.read().decode()
+          class Calendar(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.dates={}; self.counts={}; self.key=None; self.buf=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='td' and 'data-date' in a and 'id' in a: self.dates[a['id']]=dt.date.fromisoformat(a['data-date'])
+                  if tag=='tool-tip' and 'for' in a: self.key=a['for']; self.buf=[]
+              def handle_data(self,data):
+                  if self.key: self.buf.append(data)
+              def handle_endtag(self,tag):
+                  if tag=='tool-tip' and self.key:
+                      m=re.search(r'(No|[0-9,]+) contributions?', ''.join(self.buf), re.I)
+                      if m: self.counts[self.key]=0 if m[1].lower()=='no' else int(m[1].replace(',',''))
+                      self.key=None
+          p=Calendar(); p.feed(fetch('https://github.com/users/claupeakai/contributions'))
+          if len(p.dates)<360 or set(p.dates)-set(p.counts): raise SystemExit('Incomplete public calendar; preserving assets')
+          days=sorted((d,p.counts[k]) for k,d in p.dates.items())
+          assert len({d for d,n in days})==len(days)
+          profile=json.loads(fetch('https://api.github.com/users/claupeakai'))
+          first,last=days[0][0],days[-1][0]; sunday=first-dt.timedelta(days=(first.weekday()+1)%7)
+          cells=[((d-sunday).days//7,(d.weekday()+1)%7,n) for d,n in days]
+          assert max(x for x,y,n in cells)<54
+          total=sum(n for d,n in days); peak=max(n for d,n in days); active=sum(n>0 for d,n in days)
+          streak=best=0
+          for d,n in days: streak=streak+1 if n else 0; best=max(best,streak)
+          colors=['#23334a','#246477','#359ba7','#52cbb5','#91f5c5']
+          def color(n): return colors[0 if not n else min(4,1+(4*n-1)//max(1,peak))]
+          def text(x,y,s,size=14,fill='#e8f1fa',weight=400,anchor='start'):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{s}</text>'
+          def rect(x,y,w,h,c,r=0): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
+          def save(name,h,parts):
+              svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 {h}" width="940" height="{h}"><style>text{{font-family:system-ui,sans-serif}}@media(prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style>'+rect(0,0,940,h,'#101827',15)+''.join(parts)+'</svg>'
+              ET.fromstring(svg); Path('assets',name).write_text(svg)
+          stats=[text(28,34,'GITHUB / ACTIVITY',14,'#a9bfd2',700),text(912,34,f'{first} — {last}',12,'#a9bfd2',400,'end')]
+          for i,(label,value) in enumerate([('Contributions',total),('Active days',active),('Longest streak',f'{best} days'),('Peak day',peak),('Public repositories',profile['public_repos']),('Followers',profile['followers'])]):
+              x=28+(i%3)*298; y=54+(i//3)*79
+              stats.extend([rect(x,y,286,68,'#1a293d',9),text(x+16,y+25,label,13,'#a9bfd2',600),text(x+16,y+53,value,25,'#91f5c5',700)])
+          stats.append(text(28,227,'Source: public GitHub calendar and profile API',11,'#a9bfd2'))
+          save('github-stats.svg',244,stats)
+          snake=[text(28,34,'CONTRIBUTION SNAKE',14,'#e8f1fa',700),text(912,34,f'{total} contributions',13,'#91f5c5',600,'end')]
+          ordered=sorted(cells,key=lambda c:(c[1],c[0] if c[1]%2==0 else -c[0])); pts=[(45+x*16,68+y*16) for x,y,n in ordered]
+          dist=[0.]
+          for (a,b),(c,d) in zip(pts,pts[1:]): dist.append(dist[-1]+((c-a)**2+(d-b)**2)**.5)
+          for i,(x,y,n) in enumerate(ordered):
+              px,py=pts[i]; snake.append(rect(px-6,py-6,12,12,colors[0],3))
+              if n:
+                  f=max(.0001,min(.997,dist[i]/dist[-1])); stop=min(.998,f+.001)
+                  snake.append(f'<rect x="{px-6}" y="{py-6}" width="12" height="12" rx="3" fill="{color(n)}"><title>{n} contributions</title><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{f:.6f};{stop:.6f};.999;1" dur="48s" repeatCount="indefinite"/></rect>')
+          path=' '.join(('M' if i==0 else 'L')+f'{x},{y}' for i,(x,y) in enumerate(pts))
+          for i,c in reversed(list(enumerate(['#bcffdc','#91f5c5','#52cbb5','#359ba7','#3986b9','#646fbc','#7b6bc1']))):
+              snake.append(f'<g class="motion">'+rect(-5,-5,10,10,c,3)+('<circle cx="2" cy="-2" r="1.3" fill="#101827"/>' if i==0 else '')+f'<animateMotion path="{path}" dur="48s" begin="{-i*.13}s" repeatCount="indefinite"/></g>')
+          snake.append(text(28,201,'Real contribution days · animated traversal',12,'#a9bfd2'))
+          save('contribution-snake.svg',218,snake)
+          city=[text(28,34,'CONTRIBUTION SKYLINE',14,'#e8f1fa',700),text(912,34,'Isometric / daily contribution volume',12,'#a9bfd2',400,'end')]
+          for x,y,n in sorted(cells,key=lambda c:(c[0]+c[1],c[1])):
+              a=105+x*14-y*7; b=115+x*1.3+y*8; h=0 if not n else max(4,round(92*n/max(1,peak))); top=b-h; c=color(n)
+              city.append(f'<g><title>{n} contributions</title><path d="M{a},{top} l12,2 -7,7 -12,-2z" fill="{c}"/>'+ (f'<path d="M{a-7},{top+7} l12,2 0,{h} -12,-2z" fill="{c}" opacity=".65"/><path d="M{a+5},{top+9} l7,-7 0,{h} -7,7z" fill="{c}" opacity=".4"/><animate attributeName="opacity" values=".78;1;.78" dur="4s" begin="{-(x+y)*.1:.2f}s" repeatCount="indefinite"/>' if h else '')+'</g>')
+          city.extend([text(28,264,first,12,'#a9bfd2'),text(912,264,last,12,'#a9bfd2',400,'end'),text(470,286,f'Height = daily contributions · peak {peak}',12,'#a9bfd2',400,'middle')])
+          save('contribution-3d.svg',304,city)
+          print(f'Generated 3 SVGs from {len(days)} public calendar days; total={total}')
+          PY
+      - name: Publish changed assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/github-stats.svg assets/contribution-snake.svg assets/contribution-3d.svg
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: refresh public profile activity'
+          git pull --rebase origin main
+          git push origin HEAD:main
