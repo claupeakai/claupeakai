@@ -30,9 +30,9 @@ Also in my toolbox: **HAProxy**, **Dokploy**, **SafeLine WAF**, and **Restic**.
 
 ## Activity
 
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg" width="100%" alt="GitHub contribution statistics, active days, streak and public repository counts" />
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real contribution days" />
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily contributions" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg?v=2" width="100%" alt="GitHub contribution statistics, active days, streak and public repository counts" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg?v=2" width="100%" alt="Animated snake traversing real contribution days" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg?v=2" width="100%" alt="Animated isometric calendar of daily contributions" />
 
 <sub>GitHub calendar counts, including anonymized private activity when available · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a>. No private repository details.</sub>
 
