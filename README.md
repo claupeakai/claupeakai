@@ -8,7 +8,7 @@
 
 Reliable by design. Measurable by default. Operable in practice.
 
-<img src="assets/signal-lab.svg" width="100%" alt="ClauPeak Signal Lab — animated snake, terminal cursor, and network waveform (decorative animation)" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/5000957f1e9ee71e872604d6b9535c5bbfed44c6/assets/signal-lab.svg" width="100%" alt="ClauPeak Signal Lab — animated snake, terminal cursor, and network waveform (decorative animation)" />
 
 
 [Repositories](https://github.com/claupeakai?tab=repositories) &nbsp; / &nbsp; [Engineering focus](#engineering-focus) &nbsp; / &nbsp; [Toolbox](#toolbox)
