@@ -20,9 +20,9 @@ Tenant isolation · streaming · tail latency · reversible releases.
 
 ### Activity
 
-<img src="./assets/github-stats.svg" width="100%" alt="GitHub activity and anonymized language composition of owned non-fork repositories" />
-<a href="https://github.com/claupeakai#js-contribution-activity-description"><img src="./assets/contribution-3d.svg" width="100%" alt="Animated isometric daily contribution skyline; click for interactive GitHub calendar" /></a>
-<img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake based on actual contribution days" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg?v=2" width="100%" alt="GitHub activity and anonymized language composition of owned non-fork repositories" />
+<a href="https://github.com/claupeakai#js-contribution-activity-description"><img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg?v=2" width="100%" alt="Animated isometric daily contribution skyline; click for interactive GitHub calendar" /></a>
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg?v=2" width="100%" alt="Animated snake based on actual contribution days" />
 
 [Explore daily activity](https://github.com/claupeakai#js-contribution-activity-description) · [Open skyline graphic](https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/contribution-3d.svg) · [Refresh workflow](https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml)
 
