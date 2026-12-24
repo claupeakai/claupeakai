@@ -82,7 +82,9 @@ jobs:
           def rect(x,y,w,h,c,r=0): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
           def save(name,h,parts):
               svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 {h}" width="940" height="{h}"><style>text{{font-family:system-ui,sans-serif}}.cell:hover{{fill:#42776a}}.column:hover{{filter:brightness(1.25)}}@media(prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style>'+rect(0,0,940,h,'#102021',15)+''.join(parts)+'</svg>'
-              ET.fromstring(svg); Path('assets',name).write_text(svg)
+              ET.fromstring(svg)
+              Path('assets',name).write_text(svg)
+              Path('assets',name.replace('.svg','-v2.svg')).write_text(svg)
           muted='#9fbdb8'; ink='#e7f5ef'; accent='#a1f9cf'; panel='#193330'
           stats=[text(28,30,'GITHUB ACTIVITY',15,ink,700),text(912,30,f'{first} — {last}',12,muted,400,'end')]
           metrics=[('Contributions',f'{total:,}'),('Active days',active),('Best streak',f'{best} days'),('Peak day',f'{peak:,}'),('Public repos',profile['public_repos']),('Followers',profile['followers'])]
@@ -153,7 +155,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/github-stats.svg assets/contribution-snake.svg assets/contribution-3d.svg
+          git add assets/github-stats*.svg assets/contribution-snake*.svg assets/contribution-3d*.svg
           git diff --cached --quiet && exit 0
           git commit -m 'chore: refresh anonymized profile activity'
           git pull --rebase origin main
