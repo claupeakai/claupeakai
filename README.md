@@ -7,11 +7,11 @@ I build the systems behind AI APIs: streaming, model routing, tenant isolation a
 ## Stack
 
 <p>
-<img src="https://skillicons.dev/icons?i=ts,nodejs,py,bash,postgres,redis&amp;theme=dark" width="324" alt="TypeScript, Node.js, Python, Bash, PostgreSQL, Redis" /><br>
+<img src="https://skillicons.dev/icons?i=ts,nodejs,py,bash,postgres,redis&amp;theme=dark" width="360" alt="TypeScript, Node.js, Python, Bash, PostgreSQL, Redis" /><br>
 TypeScript · Node.js · Python · Bash · PostgreSQL · Redis
 </p>
 <p>
-<img src="https://skillicons.dev/icons?i=linux,docker,nginx,cloudflare,githubactions&amp;theme=dark" width="270" alt="Linux, Docker, Nginx, Cloudflare, GitHub Actions" /><br>
+<img src="https://skillicons.dev/icons?i=linux,docker,nginx,cloudflare,githubactions&amp;theme=dark" width="300" alt="Linux, Docker, Nginx, Cloudflare, GitHub Actions" /><br>
 Linux · Docker · Nginx · Cloudflare · GitHub Actions
 </p>
 
@@ -30,22 +30,11 @@ Also in my toolbox: **HAProxy**, **Dokploy**, **SafeLine WAF**, and **Restic**.
 
 ## Activity
 
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real public contribution days" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg" width="100%" alt="GitHub contribution statistics, active days, streak and public repository counts" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real contribution days" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily contributions" />
 
-<details>
-<summary><strong>GitHub statistics</strong></summary>
-
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg" width="100%" alt="Public GitHub contribution statistics, active days, streak and repository counts" />
-
-</details>
-<details>
-<summary><strong>Contribution skyline</strong> — animated 3D view</summary>
-
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily public contributions" />
-
-</details>
-
-<sub>Public contribution data · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a>.</sub>
+<sub>GitHub calendar counts, including anonymized private activity when available · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a>. No private repository details.</sub>
 
 ## On my radar
 
