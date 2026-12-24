@@ -1,48 +1,42 @@
 <img src="https://raw.githubusercontent.com/claupeakai/claupeakai/280b558a0f061c9e1ed4ec18517b12b8a54f7941/assets/profile-header.svg" width="100%" alt="claupeakai — AI gateways and infrastructure" />
 
-I build the systems behind AI APIs: streaming, model routing, tenant isolation and the infrastructure needed to run them. I like taking a messy system and making it easier to operate, measure and recover.
+## Engineering
 
-[Repositories](https://github.com/claupeakai?tab=repositories) &nbsp;·&nbsp; [Stack](#stack) &nbsp;·&nbsp; [Activity](#activity)
+I build and operate AI gateway infrastructure, with a focus on streaming, model routing, tenant isolation, and reliable releases.
+
+[Repositories](https://github.com/claupeakai?tab=repositories) · [Stack](#stack) · [Activity](#activity)
 
 ## Stack
 
-<p>
-<img src="https://skillicons.dev/icons?i=ts,nodejs,py,bash,postgres,redis&amp;theme=dark" width="360" alt="TypeScript, Node.js, Python, Bash, PostgreSQL, Redis" /><br>
-TypeScript · Node.js · Python · Bash · PostgreSQL · Redis
-</p>
-<p>
-<img src="https://skillicons.dev/icons?i=linux,docker,nginx,cloudflare,githubactions&amp;theme=dark" width="300" alt="Linux, Docker, Nginx, Cloudflare, GitHub Actions" /><br>
-Linux · Docker · Nginx · Cloudflare · GitHub Actions
-</p>
+<img src="https://skillicons.dev/icons?i=ts,nodejs,py,bash,postgres,redis&amp;theme=dark" width="324" alt="TypeScript, Node.js, Python, Bash, PostgreSQL, Redis" /> &nbsp; <img src="https://skillicons.dev/icons?i=linux,docker,nginx,cloudflare,githubactions&amp;theme=dark" width="270" alt="Linux, Docker, Nginx, Cloudflare, GitHub Actions" />
 
-Also in my toolbox: **HAProxy**, **Dokploy**, **SafeLine WAF**, and **Restic**.
+**Application & data:** TypeScript, Node.js, Python, Bash, PostgreSQL, Redis  
+**Infrastructure:** Linux, Docker, Nginx, Cloudflare, GitHub Actions  
+**Operations:** HAProxy, Dokploy, SafeLine WAF, Restic
 
 <details>
-<summary><strong>How I think about systems</strong></summary>
+<summary><strong>System design</strong> · request flow and engineering principles</summary>
 
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/825a0d266b306cc94729c20c710106d7baf5c8ba/assets/request-flow.svg" width="100%" alt="Conceptual animated request flow through an AI gateway" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/825a0d266b306cc94729c20c710106d7baf5c8ba/assets/request-flow.svg" width="100%" alt="Animated conceptual AI gateway request flow" />
 
-- Keep tenant boundaries explicit and fail closed when ownership is unknown.
-- Measure tail latency, throughput and resource usage before tuning.
-- Make releases reversible, with health checks and a recovery path.
+- Explicit tenant boundaries; fail closed when ownership is unknown.
+- Measure tail latency and throughput before tuning.
+- Reversible releases with health checks and a recovery path.
 
 </details>
 
 ## Activity
 
-<img src="./assets/github-stats.svg" width="100%" alt="GitHub activity statistics and anonymized language composition of owned non-fork repositories" />
-<img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real contribution days" />
-<img src="./assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily contributions" />
+<img src="./assets/github-stats.svg" width="100%" alt="GitHub activity and anonymized language composition of owned non-fork repositories" />
+<img src="./assets/contribution-3d.svg" width="100%" alt="Animated isometric daily contribution skyline" />
+<img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake based on actual contribution days" />
 
-<sub>GitHub calendar counts, including anonymized private activity when available · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a>. No private repository details. Language composition excludes forks. Private language percentages are a dated snapshot from GitHub Linguist, with no repository identifiers; public owned-code bytes refresh daily when available.</sub>
+[Explore daily activity](https://github.com/claupeakai#js-contribution-activity-description) · [Open skyline](https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/contribution-3d.svg) · [Daily refresh](https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml)
 
-[Explore daily activity](https://github.com/claupeakai#js-contribution-activity-description) &nbsp;·&nbsp; [Open skyline SVG](https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/contribution-3d.svg)
+<sub>Public and anonymized private daily counts. Language stats exclude forks; private percentages are a dated GitHub Linguist snapshot. No private repository identifiers are published.</sub>
 
 ## On my radar
 
-Public forks I use for reference and experiments:
-
-- [hindsight](https://github.com/claupeakai/hindsight) — agent memory and retrieval ([upstream](https://github.com/hindsightai/hindsight))
-- [ascii-reveal](https://github.com/claupeakai/ascii-reveal) — motion and interface experiments ([upstream](https://github.com/quanhoangindex/ascii-reveal))
+Public forks for reference and experiments: [hindsight](https://github.com/claupeakai/hindsight) (agent memory) · [ascii-reveal](https://github.com/claupeakai/ascii-reveal) (motion & UI).
 
 <sub>Technology icons: <a href="https://github.com/tandpfun/skill-icons">Skill Icons</a>.</sub>
