@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-labelledby="title desc">
-<title id="title">claupeakai — AI gateways and infrastructure</title><desc id="desc">Original peak-shaped wordmark with layered contour lines and a subtle animated signal.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101820"/><stop offset="1" stop-color="#152a25"/></linearGradient><linearGradient id="ridge" x1="0" x2="1"><stop stop-color="#36554a" stop-opacity=".12"/><stop offset=".6" stop-color="#73b99b" stop-opacity=".6"/><stop offset="1" stop-color="#b1e8cf" stop-opacity=".22"/></linearGradient><clipPath id="card"><rect width="900" height="200" rx="12"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="174" viewBox="0 0 940 174" role="img" aria-labelledby="title desc">
+<title id="title">claupeakai</title><desc id="desc">A mountain horizon with a moving signal.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101922"/><stop offset="1" stop-color="#142b29"/></linearGradient><radialGradient id="halo"><stop stop-color="#7fdbc1" stop-opacity=".21"/><stop offset="1" stop-color="#7fdbc1" stop-opacity="0"/></radialGradient><linearGradient id="lines"><stop stop-color="#324f50" stop-opacity=".15"/><stop offset=".6" stop-color="#72c5ac" stop-opacity=".75"/><stop offset="1" stop-color="#9ae8d0" stop-opacity=".25"/></linearGradient><clipPath id="frame"><rect width="940" height="174" rx="13"/></clipPath></defs>
 <style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
-<g clip-path="url(#card)"><rect width="900" height="200" fill="url(#bg)"/>
-<g fill="none" stroke="url(#ridge)" stroke-width="1.3">
-<path d="M450 174L538 114 585 150 718 22 803 93 900 24"/><path d="M450 184L538 124 585 160 718 32 803 103 900 34"/><path d="M450 194L538 134 585 170 718 42 803 113 900 44"/><path d="M450 204L538 144 585 180 718 52 803 123 900 54"/><path d="M450 214L538 154 585 190 718 62 803 133 900 64"/><path d="M480 214L538 164 585 200 718 72 803 143 900 74"/><path d="M510 214L538 174 585 210 718 82 803 153 900 84"/><path d="M570 214L718 92 803 163 900 94"/><path d="M600 214L718 102 803 173 900 104"/><path d="M620 214L718 112 803 183 900 114"/><path d="M640 214L718 122 803 193 900 124"/><path d="M660 214L718 132 803 203 900 134"/>
-</g><path d="M450 174L538 114 585 150 718 22 803 93 900 24" stroke="#82c9a9" stroke-width="1.5" fill="none"/>
-<g class="motion"><circle r="4" fill="#b6f6d7"><animateMotion path="M450 174L538 114 585 150 718 22 803 93 900 24" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.07;.9;1" dur="5s" repeatCount="indefinite"/></circle></g>
-<path d="M36 52L48 30 60 52H51L48 46 45 52Z" fill="#9eeac4"/><path d="M62 52L71 37 80 52Z" fill="#4b9677"/>
-<text x="36" y="111" font-size="45" letter-spacing="-1.8" font-weight="650" fill="#f1f5f3">claupeakai</text><text x="38" y="144" font-size="19" font-weight="450" fill="#bbd2c7">AI gateways &amp; infrastructure</text><path d="M38 166H128" stroke="#91e7bd" stroke-width="2"/></g>
-<rect x=".5" y=".5" width="899" height="199" rx="12" fill="none" stroke="#384a43"/></svg>
+<g clip-path="url(#frame)"><rect width="940" height="174" fill="url(#bg)"/><ellipse cx="790" cy="100" rx="235" ry="150" fill="url(#halo)"/><g fill="none" stroke="url(#lines)" stroke-width="1.15">
+<path d="M440 143 L570 107 622 129 735 29 805 88 940 9"/>
+<path d="M440 154 L570 118 622 140 735 40 805 99 940 20"/>
+<path d="M440 165 L570 129 622 151 735 51 805 110 940 31"/>
+<path d="M440 176 L570 140 622 162 735 62 805 121 940 42"/>
+<path d="M440 187 L570 151 622 173 735 73 805 132 940 53"/>
+<path d="M440 198 L570 162 622 184 735 84 805 143 940 64"/>
+<path d="M440 209 L570 173 622 195 735 95 805 154 940 75"/>
+<path d="M440 220 L570 184 622 206 735 106 805 165 940 86"/>
+<path d="M440 231 L570 195 622 217 735 117 805 176 940 97"/>
+</g><path d="M440 143L570 107 622 129 735 29 805 88 940 9" fill="none" stroke="#92e3ca" stroke-width="1.6"/><g class="motion"><path d="M440 143L570 107 622 129 735 29 805 88 940 9" fill="none" stroke="#baffdf" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="32 720"><animate attributeName="stroke-dashoffset" values="32;-650" dur="7s" repeatCount="indefinite"/></path><circle cx="735" cy="29" r="3" fill="#ccffe8"><animate attributeName="opacity" values=".4;1;.4" dur="3s" repeatCount="indefinite"/></circle></g>
+<g fill="#81b8ad" opacity=".55"><circle cx="591" cy="35" r="1.5"/><circle cx="652" cy="62" r="1.2"/><circle cx="861" cy="24" r="1.4"/><circle cx="903" cy="92" r="1.2"/></g><path d="M36 45L47 25 58 45H50L47 39 44 45Z" fill="#a1f9cf"/><path d="M61 45L69 32 77 45Z" fill="#579884"/><text x="36" y="98" font-size="47" letter-spacing="-2" font-weight="700" fill="#eff7f4">claupeakai</text><text x="38" y="128" font-size="16.5" fill="#b4c9c4">AI, infrastructure &amp; curious experiments.</text><text x="38" y="151" font-size="12" fill="#86aaa3">Always learning. Always building.</text></g><rect x=".5" y=".5" width="939" height="173" rx="13" fill="none" stroke="#36514f"/></svg>
