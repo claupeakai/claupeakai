@@ -30,9 +30,9 @@ Also in my toolbox: **HAProxy**, **Dokploy**, **SafeLine WAF**, and **Restic**.
 
 ## Activity
 
-<img src="https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/github-stats.svg" width="100%" alt="GitHub activity statistics and anonymized language composition of owned non-fork repositories" />
-<img src="https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real contribution days" />
-<img src="https://github.com/claupeakai/claupeakai/raw/refs/heads/main/assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily contributions" />
+<img src="./assets/github-stats.svg" width="100%" alt="GitHub activity statistics and anonymized language composition of owned non-fork repositories" />
+<img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real contribution days" />
+<img src="./assets/contribution-3d.svg" width="100%" alt="Animated isometric calendar of daily contributions" />
 
 <sub>GitHub calendar counts, including anonymized private activity when available · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a>. No private repository details. Language composition excludes forks. Private language percentages are a dated snapshot from GitHub Linguist, with no repository identifiers; public owned-code bytes refresh daily when available.</sub>
 
