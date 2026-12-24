@@ -46,7 +46,7 @@ jobs:
           assert len({d for d,n in days})==len(days)
           profile=json.loads(fetch('https://api.github.com/users/claupeakai'))
           # Use GitHub's anonymous REST API; only aggregate language bytes from public repositories.
-          # Forks are included and explicitly labeled; this is repository composition, not authorship.
+          # Only owned, non-fork public repositories are queried; private percentages are a dated, anonymized snapshot.
           from collections import Counter
           from xml.sax.saxutils import escape
           languages=Counter(); page=1; repo_count=0
@@ -54,16 +54,16 @@ jobs:
               repos=json.loads(fetch(f'https://api.github.com/users/claupeakai/repos?type=owner&per_page=100&page={page}'))
               if not isinstance(repos,list): raise SystemExit('Unexpected public repository response')
               for repo in repos:
-                  if repo.get('private') is not False or repo.get('owner',{}).get('login','').lower()!='claupeakai': continue
+                  if repo.get('private') is not False or repo.get('fork') is not False or repo.get('owner',{}).get('login','').lower()!='claupeakai': continue
                   data=json.loads(fetch(repo['languages_url']))
                   if not isinstance(data,dict) or any(not isinstance(v,int) or v<0 for v in data.values()): raise SystemExit('Invalid language response')
                   languages.update(data); repo_count+=1
               if len(repos)<100: break
               page+=1
-          language_total=sum(languages.values())
-          top_languages=languages.most_common(5)
-          remainder=language_total-sum(v for _,v in top_languages)
-          if remainder: top_languages.append(('Other',remainder))
+          # GitHub Linguist UI, captured 2026-12-24. Values in tenths of one percent.
+          # No private repository names, paths, identifiers, tokens, or source files are stored.
+          private_snapshot={'TypeScript':869,'Python':112,'JavaScript':10,'CSS':6,'Shell':3,'Dockerfile':0}
+          assert sum(private_snapshot.values())==1000
           language_colors={'Python':'#619dcb','TypeScript':'#3178c6','JavaScript':'#f1d76b','HTML':'#e76e4f','CSS':'#af8add','Shell':'#7fc56a','Go':'#51c4e9','Rust':'#d9a282','Dockerfile':'#65b7e7','Ruby':'#ef7b80','Other':'#8b9b9b'}
           first,last=days[0][0],days[-1][0]; sunday=first-dt.timedelta(days=(first.weekday()+1)%7)
           cells=[((d-sunday).days//7,(d.weekday()+1)%7,n) for d,n in days]
@@ -88,20 +88,26 @@ jobs:
           for i,(label,value) in enumerate([('Longest streak',f'{best} days'),('Peak day',f'{peak:,}'),('Public repositories',profile['public_repos']),('Followers',profile['followers'])]):
               x=30+i*222
               stats.extend([rect(x,177,214,74,panel,9),text(x+16,201,label,12,muted,600),text(x+16,231,value,24,ink,700)])
-          stats.extend([text(32,289,'LANGUAGE BREAKDOWN',15,ink,700),text(908,289,f'{repo_count} public repositories · includes forks',12,muted,400,'end')])
-          stats.append(rect(30,307,880,14,'#284641',7))
-          if language_total:
+          def language_panel(title,subtitle,data,y,denominator):
+              result=[text(32,y,title,15,ink,700),text(908,y,subtitle,12,muted,400,'end'),rect(30,y+18,880,14,'#284641',7)]
+              top=sorted(data.items(),key=lambda e:(-e[1],e[0]))[:5]
+              remainder=denominator-sum(v for _,v in top)
+              if remainder: top.append(('Other',remainder))
               offset=30
-              for i,(lang,value) in enumerate(top_languages):
+              for i,(lang,value) in enumerate(top):
                   c=language_colors.get(lang,['#67d7ad','#f0bf81','#87abc9','#b3a7da','#d291a3','#8b9b9b'][i])
-                  width=880*value/language_total
-                  stats.append(f'<g><title>{escape(lang)}: {value:,} bytes ({100*value/language_total:.2f}%)</title>'+rect(round(offset,2),307,round(width,2),14,c,2)+'</g>')
+                  width=880*value/denominator
+                  result.append(f'<g><title>{escape(lang)}: {100*value/denominator:.1f}%</title>'+rect(round(offset,2),y+18,round(width,2),14,c,2)+'</g>')
                   offset+=width
-                  x=32+(i%3)*298; y=350+(i//3)*28
-                  stats.extend([rect(x,y-10,10,10,c,3),text(x+18,y,lang,13,ink,600),text(x+273,y,f'{100*value/language_total:.1f}%',13,muted,500,'end')])
-          else: stats.append(text(32,356,'No language bytes reported by GitHub for these repositories.',14,muted))
-          stats.append(text(32,415,'Sources: anonymous GitHub calendar · public profile API · repository language bytes',11,muted))
-          save('github-stats.svg',434,stats)
+                  x=32+(i%3)*298; yy=y+61+(i//3)*28
+                  result.extend([rect(x,yy-10,10,10,c,3),text(x+18,yy,lang,13,ink,600),text(x+273,yy,f'{100*value/denominator:.1f}%',13,muted,500,'end')])
+              return result
+          stats.extend(language_panel('LANGUAGE BREAKDOWN','Private code snapshot · 2026-12-24 · forks excluded',private_snapshot,289,1000))
+          public_total=sum(languages.values()); footer=415
+          if public_total:
+              stats.extend(language_panel('PUBLIC OWNED CODE','GitHub language bytes · forks excluded',languages,421,public_total)); footer=547
+          stats.append(text(32,footer,'Sources: anonymized GitHub activity · private Linguist percentages · public API; no repo identifiers',11,muted))
+          save('github-stats.svg',footer+19,stats)
           snake=[text(28,34,'CONTRIBUTION SNAKE',14,'#e7f5ef',700),text(912,34,f'{total} contributions',13,'#a1f9cf',600,'end')]
           ordered=sorted(cells,key=lambda c:(c[1],c[0] if c[1]%2==0 else -c[0])); pts=[(45+x*16,68+y*16) for x,y,n in ordered]
           dist=[0.]
@@ -116,7 +122,7 @@ jobs:
               snake.append(f'<g class="motion">'+rect(-5,-5,10,10,c,3)+('<circle cx="2" cy="-2" r="1.3" fill="#102021"/>' if i==0 else '')+f'<animateMotion path="{path}" dur="48s" begin="{-i*.13}s" repeatCount="indefinite"/></g>')
           snake.append(text(28,201,'Daily contribution counts · animated traversal',12,'#9fbdb8'))
           save('contribution-snake.svg',218,snake)
-          city=[text(32,35,'CONTRIBUTION SKYLINE',15,ink,700),text(908,35,'365-day activity landscape',12,muted,400,'end')]
+          city=[text(32,35,'CONTRIBUTION SKYLINE',15,ink,700),text(908,35,'Rolling activity landscape',12,muted,400,'end')]
           city.extend([text(32,68,f'{total:,}',30,accent,700),text(32,88,'contributions',12,muted),text(220,68,f'{active}',30,ink,700),text(220,88,'active days',12,muted),text(360,68,f'{peak:,}',30,ink,700),text(360,88,'peak day',12,muted)])
           city.append('<path d="M32 105H908" stroke="#284641"/>')
           # Week x / weekday y. Draw ground plane first, then back-to-front columns.
@@ -124,11 +130,18 @@ jobs:
           for x,y,n in sorted(cells,key=lambda c:(c[0]+c[1],c[1])):
               a,b=pos(x,y)
               city.append(f'<path d="M{a:.2f},{b:.2f} l12.5,1 -7.5,8 -12.5,-1z" fill="#203b38" stroke="#102021" stroke-width=".45"/>')
+          # A moving scan plane traverses the calendar; it carries no data values.
+          city.append('<g class="motion" opacity=".72"><path d="M116 236 l12.5,1 -48,54 -12.5,-1z" fill="#70e8b7" opacity=".16"/><path d="M128.5 237 l-48 54" fill="none" stroke="#a1f9cf" stroke-width="1.5"/><animateTransform attributeName="transform" type="translate" values="0 0;738.4 46.8;0 0" keyTimes="0;.94;1" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.72;.72;0" keyTimes="0;.08;.9;1" dur="12s" repeatCount="indefinite"/></g>')
           for x,y,n in sorted(cells,key=lambda c:(c[0]+c[1],c[1])):
               if not n: continue
               a,b=pos(x,y); h=max(4,round(122*n/max(1,peak))); top=b-h; c=color(n)
               date=sunday+dt.timedelta(days=7*x+y)
               city.append(f'<g><title>{date}: {n} contributions</title><path d="M{a-7.5:.2f},{top+8:.2f} l12.5,1 0,{h} -12.5,-1z" fill="{c}" opacity=".68"/><path d="M{a+5:.2f},{top+9:.2f} l7.5,-8 0,{h} -7.5,8z" fill="{c}" opacity=".43"/><path d="M{a:.2f},{top:.2f} l12.5,1 -7.5,8 -12.5,-1z" fill="{c}" stroke="#b4f8d6" stroke-width=".35"/><path class="motion" d="M{a:.2f},{top:.2f} l12.5,1 -7.5,8 -12.5,-1z" fill="#d8ffe9" opacity="0"><animate attributeName="opacity" values="0;.55;0;0" keyTimes="0;.13;.27;1" dur="5s" begin="{-x*.08-y*.05:.2f}s" repeatCount="indefinite"/></path></g>')
+          if peak:
+              px,py,_=max(cells,key=lambda c:c[2]); a,b=pos(px,py); top=b-122
+              side=-1 if a>470 else 1; label_x=a+side*42; anchor='end' if side<0 else 'start'
+              city.append(f'<path d="M{a:.1f},{top:.1f} l{side*18},-18 h{side*18}" fill="none" stroke="#a1f9cf" stroke-width="1"/>')
+              city.append(text(label_x,top-21,f'{peak:,} contributions',12,accent,700,anchor))
           for d,n in days:
               if d.day!=1: continue
               x=(d-sunday).days//7
