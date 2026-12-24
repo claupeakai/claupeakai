@@ -1,98 +1,63 @@
-<div align="center">
+# claupeakai
 
-<sub>C L A U P E A K &nbsp; / &nbsp; E N G I N E E R I N G</sub>
+I build AI gateways and the infrastructure around them. Most of my work revolves around routing, streaming APIs, isolation between tenants, and making deployments easier to roll back.
 
-# Building infrastructure that holds up.
+[Explore repositories](https://github.com/claupeakai?tab=repositories) · [Stack](#stack) · [Activity](#activity)
 
-**AI infrastructure &nbsp;·&nbsp; Backend systems &nbsp;·&nbsp; Platform engineering**
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/825a0d266b306cc94729c20c710106d7baf5c8ba/assets/request-flow.svg" width="100%" alt="Animated AI request architecture: client, gateway, policy, router and model provider" />
 
-Reliable by design. Measurable by default. Operable in practice.
+<details>
+<summary><b>What I work on</b></summary>
 
-[Repositories](https://github.com/claupeakai?tab=repositories) &nbsp; / &nbsp; [Engineering focus](#engineering-focus) &nbsp; / &nbsp; [Technology stack](#technology-stack) &nbsp; / &nbsp; [Activity](#github-activity)
+- **Gateway:** routing, provider interoperability, streaming and request lifecycle.
+- **Reliability:** tail latency, capacity, graceful degradation, health checks and recovery.
+- **Security:** tenant boundaries, auth, private networking and data consistency.
+- **Operations:** repeatable releases, observability, backups and rollback.
 
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg" width="100%" alt="GitHub statistics from the public contribution calendar" />
+</details>
 
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg" width="100%" alt="Animated snake traversing real GitHub contributions" />
-
-</div>
-
-### About
-
-I build and operate AI application infrastructure, focusing on request routing, tenant boundaries, performance, and systems that keep services available when things go wrong. I care about software that is easy to reason about, observe, and roll back.
-
-### Engineering focus
+## Stack
 
 <table>
-<tr>
-<td width="50%" valign="top"><h4>AI infrastructure</h4>API gateways, provider interoperability, streaming APIs, request lifecycle, and model routing.</td>
-<td width="50%" valign="top"><h4>Systems reliability</h4>Tail latency, graceful degradation, capacity planning, observability, and incident recovery.</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><h4>Platform engineering</h4>Containerized workloads, reproducible releases, private networks, traffic migration, and CI/CD.</td>
-<td width="50%" valign="top"><h4>Security & data</h4>Multi-tenant isolation, trust boundaries, state consistency, access control, backup and recovery.</td>
-</tr>
+<tr><td width="50%" valign="top">
+<b>Application</b><br><br>
+<img src="https://skillicons.dev/icons?i=ts,nodejs,py,bash&amp;theme=dark" alt="TypeScript, Node.js, Python, Bash" width="220" /><br><sub>TypeScript · Node.js · Python · Bash</sub>
+</td><td width="50%" valign="top">
+<b>Data &amp; runtime</b><br><br>
+<img src="https://skillicons.dev/icons?i=postgres,redis,docker,linux&amp;theme=dark" alt="PostgreSQL, Redis, Docker, Linux" width="220" /><br><sub>PostgreSQL · Redis · Docker · Linux</sub>
+</td></tr>
+<tr><td valign="top">
+<b>Network &amp; delivery</b><br><br>
+<img src="https://skillicons.dev/icons?i=nginx,cloudflare,githubactions&amp;theme=dark" alt="Nginx, Cloudflare, GitHub Actions" width="165" /><br><sub>Nginx · Cloudflare · GitHub Actions · HAProxy</sub>
+</td><td valign="top">
+<b>Operations &amp; security</b><br><br>
+<img src="https://img.shields.io/badge/Dokploy-334155?style=for-the-badge" alt="Dokploy" /> <img src="https://img.shields.io/badge/SafeLine-176B54?style=for-the-badge" alt="SafeLine WAF" /><br><img src="https://img.shields.io/badge/Restic-245B8E?style=for-the-badge" alt="Restic" /><br><sub>Deployment · WAF · Backup</sub>
+</td></tr>
 </table>
 
-### Technology stack
+## Activity
 
-<div align="center">
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-snake.svg" width="100%" alt="Animated snake on my actual public GitHub contribution calendar" />
 
-**Languages & runtime**
+<details>
+<summary><b>GitHub statistics</b> · open report</summary>
 
-<img height="36" alt="TypeScript" src="https://img.shields.io/badge/TypeScript-245B8E?style=for-the-badge&logo=typescript&logoColor=white" /> <img height="36" alt="Node.js" src="https://img.shields.io/badge/Node.js-387446?style=for-the-badge&logo=nodedotjs&logoColor=white" /> <img height="36" alt="Python" src="https://img.shields.io/badge/Python-336B9D?style=for-the-badge&logo=python&logoColor=white" /> <img height="36" alt="Bash" src="https://img.shields.io/badge/Bash-334155?style=for-the-badge&logo=gnubash&logoColor=white" />
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/github-stats.svg" width="100%" alt="Public GitHub contributions, active days, streak and repository statistics" />
 
-**Data & infrastructure**
+</details>
 
-<img height="36" alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-335D87?style=for-the-badge&logo=postgresql&logoColor=white" /> <img height="36" alt="Redis" src="https://img.shields.io/badge/Redis-A63746?style=for-the-badge&logo=redis&logoColor=white" /> <img height="36" alt="Docker" src="https://img.shields.io/badge/Docker-167CB5?style=for-the-badge&logo=docker&logoColor=white" /> <img height="36" alt="Linux" src="https://img.shields.io/badge/Linux-334155?style=for-the-badge&logo=linux&logoColor=white" />
+<details>
+<summary><b>3D contribution skyline</b> · open visualization</summary>
 
-**Networking & delivery**
+<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg" width="100%" alt="Animated 3D contribution skyline based on real daily public activity" />
 
-<img height="36" alt="Nginx" src="https://img.shields.io/badge/Nginx-176B54?style=for-the-badge&logo=nginx&logoColor=white" /> <img height="36" alt="HAProxy" src="https://img.shields.io/badge/HAProxy-334155?style=for-the-badge" /> <img height="36" alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-C66B24?style=for-the-badge&logo=cloudflare&logoColor=white" /> <img height="36" alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-245B8E?style=for-the-badge&logo=githubactions&logoColor=white" />
+</details>
 
-**Operations & security tooling**
+<sub>Public calendar data · <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">daily refresh</a> · generated SVGs, not live telemetry.</sub>
 
-<img height="36" alt="Dokploy" src="https://img.shields.io/badge/Dokploy-334155?style=for-the-badge" /> <img height="36" alt="SafeLine WAF" src="https://img.shields.io/badge/SafeLine%20WAF-176B54?style=for-the-badge" /> <img height="36" alt="Restic" src="https://img.shields.io/badge/Restic-245B8E?style=for-the-badge" />
+## Reading &amp; experimenting
 
-</div>
+- [hindsight](https://github.com/claupeakai/hindsight) — agent memory ([upstream](https://github.com/hindsightai/hindsight))
+- [ascii-reveal](https://github.com/claupeakai/ascii-reveal) — interface experiments ([upstream](https://github.com/quanhoangindex/ascii-reveal))
 
-### GitHub activity
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/claupeakai/claupeakai/main/assets/contribution-3d.svg" width="100%" alt="Animated 3D isometric skyline of actual daily public GitHub contributions" />
-
-<sub>Daily public contribution data · refreshed by <a href="https://github.com/claupeakai/claupeakai/actions/workflows/profile-activity.yml">GitHub Actions</a>. Private repository details are not included.</sub>
-
-</div>
-
-### System design mindset
-
-A reference pattern for AI request lifecycles:
-
-```text
-  Client → Gateway → Policy → Router → Provider
-              │                  │
-              └──── telemetry ───┘
-                       ↓
-                  Observability
-```
-
-| Principle | Practice |
-| :--- | :--- |
-| Correctness first | Explicit trust boundaries; fail closed on unknown ownership. |
-| Performance with evidence | Measure p50, p95, p99, throughput, and resource usage. |
-| Reversible delivery | Small changes, staged rollout, independent health checks. |
-| Operability | Good runbooks, recovery drills, and clear ownership. |
-
-### On my radar
-
-Public forks I keep around for reference.
-
-| Repository | Area | Source |
-| :--- | :--- | :--- |
-| [hindsight](https://github.com/claupeakai/hindsight) | Agent memory · Python | [upstream](https://github.com/hindsightai/hindsight) |
-| [ascii-reveal](https://github.com/claupeakai/ascii-reveal) | Interface experiments · TypeScript | [upstream](https://github.com/quanhoangindex/ascii-reveal) |
-
----
-
-<div align="center"><sub>Design for failure. Build for the long run.</sub></div>
+<sub>Stack icons by <a href="https://github.com/tandpfun/skill-icons">Skill Icons</a>.</sub>
